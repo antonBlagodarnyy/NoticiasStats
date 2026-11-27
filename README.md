@@ -35,17 +35,16 @@ Estadístcas de noticieros españoles sin animo de lucro.
 
 ## v1.1.0-next
 
+TODO añadir estadisticas
 ### Añadidas estadísticas
 
 - Países mas nombrados.
 
 ### Mejoras de código
 
-- Cambio List por Set para evitar filtro de noticias repetidas.
-- Evita links con 404.
 - Limite de solicitudes en la api.
 
-## v1.0.0-next
+## v1.0.0
 
 1. [x] Codificación del cliente.
 2. [x] Codificación del scheduler.
@@ -53,7 +52,7 @@ Estadístcas de noticieros españoles sin animo de lucro.
 4. [x] Despliegue.
 5. [x] Añadido cron.
 
-## v0.0.1-next
+## v0.0.1
 
 1. [x] Definición de los datos a recopilar.
 2. [x] Definición de las estadísticas a servir.
