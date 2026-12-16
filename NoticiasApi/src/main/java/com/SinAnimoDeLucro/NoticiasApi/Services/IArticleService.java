@@ -1,5 +1,6 @@
 package com.SinAnimoDeLucro.NoticiasApi.Services;
 
+import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleCountDTO;
 import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleStatsDTO;
 import com.SinAnimoDeLucro.NoticiasApi.Dto.PaginatedArticles;
 
@@ -16,5 +17,8 @@ public interface IArticleService {
             String keyword
     );
 
-    ArticleStatsDTO countArticles();
+    ArticleCountDTO countArticles(
+            LocalDate start,
+            LocalDate end
+    );
 }

@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { DatePipe } from '@angular/common';
 import { MatChipsModule } from '@angular/material/chips';
-import { Article } from '../../Services/article-api.service';
+import { Article } from '../../../Services/article-api.service';
 
 @Component({
   selector: 'app-article-component',

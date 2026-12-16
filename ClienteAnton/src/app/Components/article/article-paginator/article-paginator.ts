@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatPaginatorModule } from '@angular/material/paginator';
-import { ArticleStore } from '../../Stores/article.store';
+import { ArticleStore } from '../../../Stores/article.store';
 import { AsyncPipe } from '@angular/common';
 
 @Component({

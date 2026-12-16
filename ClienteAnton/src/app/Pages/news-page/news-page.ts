@@ -1,9 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ArticleComponent } from '../../Components/article-component/article-component';
+import { ArticleComponent } from '../../Components/article/article-component/article-component';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { ArticleFilters } from "../../Components/article-filters/article-filters";
-import { ArticlePaginator } from "../../Components/article-paginator/article-paginator";
+import { ArticleFilters } from "../../Components/article/article-filters/article-filters";
+import { ArticlePaginator } from "../../Components/article/article-paginator/article-paginator";
 import { ArticleStore } from '../../Stores/article.store';
 
 @Component({

@@ -1,40 +1,59 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { StatsStore } from '../../Services/stats.store';
+import {  CountrieFrequency, StatsStore } from '../../Stores/stats.store';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { KeyValuePipe } from '@angular/common';
 import { ArticleCountResponse } from '../../Services/stats-api';
+import { PeriodFilterComponent } from '../../Components/stats/period-filter.component/period-filter.component';
+import { ApexAxisChartSeries,  ApexXAxis,  ChartComponent } from "ng-apexcharts";
 
 @Component({
   selector: 'app-statistics-page',
-  imports: [MatCardModule],
-  template: `
-  <h2>Conteo</h2>
-  <div class="container-stats">
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>Total de noticias</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-     <h3>Hoy: {{countStats()?.today?.articleCount}}</h3>
-     <h3>Semana: {{countStats()?.week?.articleCount}}</h3>
-     <h3>Mes: {{countStats()?.month?.articleCount}}</h3>
-    </mat-card-content>
-  </mat-card>
-  <mat-card appearance="outlined">
-    <mat-card-header>
-      <mat-card-title>Noticiero con mas noticias</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-     <h3>Hoy: {{countStats()?.today?.mostFrequentNewspaper}}</h3>
-     <h3>Semana: {{countStats()?.week?.mostFrequentNewspaper}}</h3>
-     <h3>Mes: {{countStats()?.month?.mostFrequentNewspaper}}</h3>
-    </mat-card-content>
-  </mat-card>
+  imports: [MatCardModule, PeriodFilterComponent, ChartComponent],
+  template: ` <div class="container-stats">
+    <div class="stats-first">
+    <div>
+      <app-period-filter (periodChange)="statsStore.setPeriod($event)"></app-period-filter>
+    </div>
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Total de noticias</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h3>{{ countStats()?.articleCount }}</h3>
+
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Noticiero con mas noticias</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ countStats()?.mostFrequentNewspaper }}</p>
+      </mat-card-content>
+    </mat-card>
+    </div>
+    <apx-chart [series]="series()" [chart]="chart" [xaxis]="xaxis"/>
   </div>`,
   styleUrl: './statistics-page.scss',
 })
-export class StatisticsPage {
-  private statsStore = inject(StatsStore);
+export class StatisticsPage implements OnInit {
+  protected statsStore = inject(StatsStore);
   countStats = toSignal<ArticleCountResponse | null>(this.statsStore.count);
+  countriesFrequency = toSignal<CountrieFrequency[]>(this.statsStore.countriesFrequency);
+ 
+  readonly chart = { type: "bar" as const};
+
+  readonly series = signal<ApexAxisChartSeries>([
+    { data: [10, 41, 35, 51, 49, 62, 69, 91, 148] },
+  ]);
+  
+
+  readonly xaxis: ApexXAxis = {
+    categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+  };
+
+  ngOnInit(): void {
+    this.statsStore.defaultStart();
+  
+  }
 }

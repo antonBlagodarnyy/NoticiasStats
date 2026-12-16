@@ -1,6 +1,6 @@
 package com.SinAnimoDeLucro.NoticiasApi.Controllers;
 
-import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleStatsDTO;
+import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleCountDTO;
 import com.SinAnimoDeLucro.NoticiasApi.Dto.PaginatedArticles;
 import com.SinAnimoDeLucro.NoticiasApi.Services.ArticleServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,9 +41,20 @@ public class ArticleController {
 
 
     @GetMapping("/count")
-    public ResponseEntity<ArticleStatsDTO> getCountArticles() {
-        return ResponseEntity.ok(articleService.countArticles());
+    public ResponseEntity<ArticleCountDTO> getCountArticles(
+            @RequestParam String start,
+            @RequestParam String end) {
+        return ResponseEntity.ok(articleService.countArticles(
+                LocalDate.parse(start),
+                LocalDate.parse(end)));
     }
 
-
+    @GetMapping("/countries-frequency")
+    public ResponseEntity<ArticleCountDTO> getCountriesFrequency(
+            @RequestParam String start,
+            @RequestParam String end) {
+        return ResponseEntity.ok(articleService.countArticles(
+                LocalDate.parse(start),
+                LocalDate.parse(end)));
+    }
 }

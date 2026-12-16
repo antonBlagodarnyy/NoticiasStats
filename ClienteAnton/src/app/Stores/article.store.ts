@@ -102,7 +102,5 @@ export class ArticleStore {
     return new Date().toLocaleDateString('sv-SE');
   }
 
-  public parseDate(d: string): string {
-    return new Date(d).toLocaleDateString('sv-SE');
-  }
+
 }

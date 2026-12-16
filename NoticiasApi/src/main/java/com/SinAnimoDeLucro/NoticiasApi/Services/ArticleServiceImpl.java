@@ -70,23 +70,7 @@ public class ArticleServiceImpl implements IArticleService {
     }
 
 
-    @Transactional(readOnly = true)
-    @Override
-    public ArticleStatsDTO countArticles() {
-        LocalDate today = LocalDate.now();
-
-        ArticleCountDTO[] stats = Stream.of(
-                        today,
-                        today.minusWeeks(1),
-                        today.minusMonths(1)
-                )
-                .map(start -> countPeriod(start, today))
-                .toArray(ArticleCountDTO[]::new);
-
-        return new ArticleStatsDTO(stats[0], stats[1], stats[2]);
-    }
-
-    private ArticleCountDTO countPeriod(LocalDate startDate, LocalDate endDate) {
+    public ArticleCountDTO countArticles(LocalDate startDate, LocalDate endDate) {
         return new ArticleCountDTO(
                 articleRepository.countByPublishedAtBetween(startDate, endDate),
                 articleRepository.findMostFrequentNewspaperBetweenDates(startDate, endDate, PageRequest.of(0, 1))
