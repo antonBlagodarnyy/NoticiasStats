@@ -23,18 +23,17 @@ import { ApexAxisChartSeries,  ApexXAxis,  ChartComponent } from "ng-apexcharts"
 
       </mat-card-content>
     </mat-card>
-    <mat-card appearance="outlined">
-      <mat-card-header>
-        <mat-card-title>Noticiero con mas noticias</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>{{ countStats()?.mostFrequentNewspaper }}</p>
-      </mat-card-content>
-    </mat-card>
     </div>
+    <div>
+    <h3>Paises mas nombrados</h3>
     <apx-chart [series]="series()" [chart]="chart" [xaxis]="xaxis()" />
+    </div>
+    <div>
+    <h3>Periodicos con mas noticias</h3>
+    
     <apx-chart [series]="series2()" [chart]="chart" [xaxis]="xaxis2()" />
-  </div>`,
+  </div>
+</div>`,
   styleUrl: './statistics-page.scss',
 })
 export class StatisticsPage implements OnInit {
