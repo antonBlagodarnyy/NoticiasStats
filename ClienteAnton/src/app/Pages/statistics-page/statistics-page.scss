@@ -8,9 +8,13 @@
 .stats-first > *{
     margin: 1rem;
 }
+.stats-first,
+.stats-second {
+    width: 100%;
+    max-width: none;
+}
 apx-chart{
     width: 100%;
-    max-width: 800px;
     margin: 0 auto;
 }
 
