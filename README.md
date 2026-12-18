@@ -33,14 +33,14 @@ Estadístcas de noticieros españoles sin animo de lucro.
 - Número de noticias por día / semana / mes.
 - Clasificar todas las noticias por categoría.
 
-## v1.1.0-next
+## v1.1.0
 
 
 ### Añadidas estadísticas
 
 - [x] Filtro de periodo.
 - [x] KPI con países mas nombrados.
-- [ ] KPI con numero de noticias por medio.
+- [x] KPI con numero de noticias por medio.
 
 ### Mejoras de código
 
