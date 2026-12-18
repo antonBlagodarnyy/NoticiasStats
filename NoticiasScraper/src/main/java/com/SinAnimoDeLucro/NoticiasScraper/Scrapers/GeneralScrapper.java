@@ -2,8 +2,11 @@ package com.SinAnimoDeLucro.NoticiasScraper.Scrapers;
 
 import com.SinAnimoDeLucro.NoticiasScraper.Config.NewsProperties;
 import com.SinAnimoDeLucro.NoticiasScraper.Entities.Article;
+import com.SinAnimoDeLucro.NoticiasScraper.Entities.Country;
 import com.SinAnimoDeLucro.NoticiasScraper.Interfaces.Scraper;
+import com.SinAnimoDeLucro.NoticiasScraper.Model.ArticleProcessingResult;
 import com.SinAnimoDeLucro.NoticiasScraper.Model.Source;
+import com.SinAnimoDeLucro.NoticiasScraper.Repositories.CountryRepository;
 import com.SinAnimoDeLucro.NoticiasScraper.Services.Implementacion.ArticleServiceImpl;
 import com.SinAnimoDeLucro.NoticiasScraper.Services.Implementacion.NewsPaperServiceImpl;
 import lombok.extern.slf4j.Slf4j;
@@ -12,13 +15,11 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import static com.SinAnimoDeLucro.NoticiasScraper.Model.Source.*;
 
@@ -34,15 +35,20 @@ public class GeneralScrapper implements Scraper {
     @Autowired
     private ArticleServiceImpl articleService;
 
+
+    @Autowired
+    private CountryRepository countryRepository;
+
+
     @Override
-    public List<Article> scrape(Source src) {
+    public List<ArticleProcessingResult> scrape(Source src) {
         log.info("-----> [Scraper] -> Leyendo el HTML del noticiero {}... <-----", src.getName());
-        List<Article> newsToday = new ArrayList<>();
+        List<ArticleProcessingResult> newsToday = new ArrayList<>();
         final boolean rtve = src.getName().equals(RTVE.getName());
         final boolean elDiario = src.getName().equals(EL_DIARIO.getName());
         final boolean abc = src.getName().equals(ABC.getName());
         final boolean veinteMinutos = src.getName().equals(VEINTE_MINUTOS.getName());
-
+        List<Country> countries = countryRepository.findAll();
         try {
             String url = newsProperties.getSources().get(
                     src.getName()).getUrl();
@@ -124,11 +130,23 @@ public class GeneralScrapper implements Scraper {
 
                         //Check the article is not duplicated
                         boolean exists = newsToday.stream()
-                                .map(Article::getUrl)
+                                .map(a->a.getArticle().getUrl())
                                 .anyMatch(urlNews::equals);
 
                         if (!exists) {
-                            newsToday.add(article);
+                            Map<Country, Integer> mentions = new HashMap<>();
+                            for (Country c : countries) {
+                                long count = Arrays.stream(headline.split("\\s+"))
+                                        .filter(word -> word.equalsIgnoreCase(c.getName()))
+                                        .count();
+
+                                if (count > 0) {
+                                    mentions.put(c, (int) count);
+                                }
+
+                            }
+                            ArticleProcessingResult res = new ArticleProcessingResult(article, mentions);
+                            newsToday.add(res);
                         } else {
                             log.warn("[Scraper] -> Duplicated article in source");
                         }

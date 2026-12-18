@@ -2,6 +2,8 @@ package com.SinAnimoDeLucro.NoticiasApi.Services;
 
 import com.SinAnimoDeLucro.NoticiasApi.Dto.*;
 import com.SinAnimoDeLucro.NoticiasApi.Entities.Article;
+import com.SinAnimoDeLucro.NoticiasApi.Entities.ArticleCountry;
+import com.SinAnimoDeLucro.NoticiasApi.Repositories.ArticleCountryRepository;
 import com.SinAnimoDeLucro.NoticiasApi.Repositories.ArticleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -12,13 +14,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static java.util.stream.Collectors.toList;
 
 @Service
 public class ArticleServiceImpl implements IArticleService {
     @Autowired
     private ArticleRepository articleRepository;
 
+    @Autowired
+    private ArticleCountryRepository articleCountryRepository;
 
     public PaginatedArticles getArticlesInRange(
             LocalDate start,
@@ -79,4 +87,21 @@ public class ArticleServiceImpl implements IArticleService {
         );
     }
 
+    public List<ArticleCountryDTO> countCountryOccurrences(LocalDate startDate, LocalDate endDate) {
+       return articleCountryRepository
+                .findByArticle_PublishedAtBetween(startDate, endDate)
+                .stream()
+                .collect(Collectors.groupingBy(
+                        ac -> ac.getCountry().getName(), // adjust getter if your Country field is named differently
+                        Collectors.summingInt(ac -> ac.getMentions() != null ? ac.getMentions() : 0)
+                ))
+                .entrySet()
+                .stream()
+                .map(e -> new ArticleCountryDTO(
+                        e.getKey(),
+                        e.getValue())
+                )
+                .toList();
+
+    }
 }

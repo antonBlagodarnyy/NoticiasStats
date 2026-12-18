@@ -1,6 +1,7 @@
 package com.SinAnimoDeLucro.NoticiasApi.Controllers;
 
 import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleCountDTO;
+import com.SinAnimoDeLucro.NoticiasApi.Dto.ArticleCountryDTO;
 import com.SinAnimoDeLucro.NoticiasApi.Dto.PaginatedArticles;
 import com.SinAnimoDeLucro.NoticiasApi.Services.ArticleServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 @RequestMapping(path = "/api/articles")
@@ -50,10 +52,10 @@ public class ArticleController {
     }
 
     @GetMapping("/countries-frequency")
-    public ResponseEntity<ArticleCountDTO> getCountriesFrequency(
+    public ResponseEntity<List<ArticleCountryDTO>> getCountriesFrequency(
             @RequestParam String start,
             @RequestParam String end) {
-        return ResponseEntity.ok(articleService.countArticles(
+        return ResponseEntity.ok(articleService.countCountryOccurrences(
                 LocalDate.parse(start),
                 LocalDate.parse(end)));
     }

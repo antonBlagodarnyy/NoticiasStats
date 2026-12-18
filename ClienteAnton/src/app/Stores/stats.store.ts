@@ -5,7 +5,8 @@ import { Utils } from '../utils/utils';
 
 export type Period = '24h' | '7d' | 'month';
 export interface CountrieFrequency {
-  [key: string]: number;
+  country: string,
+  occurrences: number,
 }
 
 @Injectable({
@@ -22,7 +23,7 @@ export class StatsStore {
 
   readonly countriesFrequency = this.countriesFrequency$.asObservable();
 
-  constructor(private api: StatsApiService) {}
+  constructor(private api: StatsApiService) { }
 
   public defaultStart(): void {
     this.period$
@@ -39,6 +40,16 @@ export class StatsStore {
       )
       .subscribe((res: ArticleCountResponse) => {
         this.count$.next(res);
+      });
+
+
+    const endDate = new Date();
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 31);
+
+    this.api.getCountriesFrequency(startDate.toLocaleDateString('sv-SE'),
+      endDate.toLocaleDateString('sv-SE')).subscribe((res: CountrieFrequency[]) => {
+        this.countriesFrequency$.next(res);
       });
   }
 
@@ -58,6 +69,7 @@ export class StatsStore {
         break;
     }
   }
+
   refresh() {
     this.loadCounts();
   }

@@ -1,6 +1,7 @@
 package com.SinAnimoDeLucro.NoticiasScraper.Config;
 
 import com.SinAnimoDeLucro.NoticiasScraper.Entities.Article;
+import com.SinAnimoDeLucro.NoticiasScraper.Model.ArticleProcessingResult;
 import com.SinAnimoDeLucro.NoticiasScraper.Model.Source;
 import com.SinAnimoDeLucro.NoticiasScraper.Steps.CleanOldArticlesTasklet;
 import com.SinAnimoDeLucro.NoticiasScraper.Steps.ScrapeArticlesStep.ArticleWriter;
@@ -54,7 +55,7 @@ public class BatchConfiguration {
   @Bean
   public Step scrapeArticlesStep() {
     return new StepBuilder("scrapeArticlesStep", jobRepository)
-            .<Source, List<Article>>chunk(1)
+            .<Source, List<ArticleProcessingResult>>chunk(1)
             .reader(sourcesReader)
             .processor(sourcesProcessor)
             .writer(articleWriter)

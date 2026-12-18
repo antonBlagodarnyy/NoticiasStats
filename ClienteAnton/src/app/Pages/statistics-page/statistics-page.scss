@@ -1,6 +1,6 @@
 .container-stats{
     display: flex;
-
+    
     align-items: center;
     justify-content: space-around;
     margin:0 2rem 0 2rem;
@@ -8,6 +8,12 @@
 .stats-first > *{
     margin: 1rem;
 }
+apx-chart{
+    width: 70%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 @media (max-width: 768px) {
     .container-stats {
         flex-direction: column;

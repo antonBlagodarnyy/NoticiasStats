@@ -39,7 +39,7 @@ Estadístcas de noticieros españoles sin animo de lucro.
 ### Añadidas estadísticas
 
 - [x] Filtro de periodo.
-- [ ]  KPI con países mas nombrados.
+- [x] KPI con países mas nombrados.
 - [ ] KPI con numero de noticias por medio.
 
 ### Mejoras de código

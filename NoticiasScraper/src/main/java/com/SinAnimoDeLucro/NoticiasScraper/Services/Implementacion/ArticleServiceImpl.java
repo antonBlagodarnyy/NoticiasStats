@@ -21,7 +21,7 @@ public class ArticleServiceImpl implements IArticleService {
     @Transactional
     @Override
     public void saveAll(List<Article> articles) {
-        articleRepository.saveAll(articles);
+        articleRepository.saveAllAndFlush(articles);
     }
 
     @Transactional(readOnly = true)

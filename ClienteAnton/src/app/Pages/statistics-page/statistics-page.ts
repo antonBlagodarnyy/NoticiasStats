@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import {  CountrieFrequency, StatsStore } from '../../Stores/stats.store';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -32,7 +32,7 @@ import { ApexAxisChartSeries,  ApexXAxis,  ChartComponent } from "ng-apexcharts"
       </mat-card-content>
     </mat-card>
     </div>
-    <apx-chart [series]="series()" [chart]="chart" [xaxis]="xaxis"/>
+    <apx-chart [series]="series()" [chart]="chart" [xaxis]="xaxis()" />
   </div>`,
   styleUrl: './statistics-page.scss',
 })
@@ -43,14 +43,16 @@ export class StatisticsPage implements OnInit {
  
   readonly chart = { type: "bar" as const};
 
-  readonly series = signal<ApexAxisChartSeries>([
-    { data: [10, 41, 35, 51, 49, 62, 69, 91, 148] },
-  ]);
-  
+ readonly series = computed<ApexAxisChartSeries>(() => [
+  {
+    name: 'Occurrences',
+    data: this.countriesFrequency()?.map((c) => c.occurrences) ?? [],
+  },
+]);
 
-  readonly xaxis: ApexXAxis = {
-    categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"],
-  };
+readonly xaxis = computed<ApexXAxis>(() => ({
+  categories: this.countriesFrequency()?.map((c) => c.country) ?? [],
+}));
 
   ngOnInit(): void {
     this.statsStore.defaultStart();

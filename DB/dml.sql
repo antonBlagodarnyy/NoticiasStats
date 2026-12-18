@@ -12,3 +12,15 @@ VALUES
   ('ElPais'),
   ('ABC'),
   ('ElDiario');
+
+  INSERT INTO countries (name, code)
+  VALUES
+      ('España', 'ES'),
+      ('Francia', 'FR'),
+      ('Alemania', 'DE'),
+      ('Italia', 'IT'),
+      ('Portugal', 'PT'),
+      ('Reino Unido', 'GB'),
+      ('Estados Unidos', 'US'),
+      ('Argentina', 'AR'),
+      ('México', 'MX');
