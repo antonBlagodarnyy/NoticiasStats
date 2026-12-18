@@ -1,6 +1,6 @@
 import { Injectable, OnInit } from '@angular/core';
 import { BehaviorSubject, concatAll, filter, map, startWith, switchMap } from 'rxjs';
-import { ArticleCountResponse, StatsApiService } from '../Services/stats-api';
+import { ArticleCountResponse, NewspaperCountResponse, StatsApiService } from '../Services/stats-api';
 import { Utils } from '../utils/utils';
 
 export type Period = '24h' | '7d' | 'month';
@@ -17,11 +17,14 @@ export class StatsStore {
   private period$ = new BehaviorSubject<Period>('7d');
 
   private countriesFrequency$ = new BehaviorSubject<CountrieFrequency[]>([]);
+  private countNewspaper$ = new BehaviorSubject<NewspaperCountResponse[]>([]);
 
   readonly count = this.count$.asObservable();
   readonly period = this.period$.asObservable();
 
   readonly countriesFrequency = this.countriesFrequency$.asObservable();
+  readonly countNewspaper = this.countNewspaper$.asObservable();
+
 
   constructor(private api: StatsApiService) { }
 
@@ -50,6 +53,11 @@ export class StatsStore {
     this.api.getCountriesFrequency(startDate.toLocaleDateString('sv-SE'),
       endDate.toLocaleDateString('sv-SE')).subscribe((res: CountrieFrequency[]) => {
         this.countriesFrequency$.next(res);
+      });
+
+    this.api.getNewspaperCount(startDate.toLocaleDateString('sv-SE'),
+      endDate.toLocaleDateString('sv-SE')).subscribe((res: NewspaperCountResponse[]) => {
+        this.countNewspaper$.next(res);
       });
   }
 

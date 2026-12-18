@@ -10,6 +10,10 @@ export interface ArticleCountResponse {
   mostFrequentNewspaper: string;
 }
 
+export interface NewspaperCountResponse {
+  newspaper: string;
+  count: number;
+}
 @Injectable({
   providedIn: 'root',
 })
@@ -20,6 +24,12 @@ export class StatsApiService {
   getCounts(start: string, end: string): Observable<ArticleCountResponse> {
     return this.http.get<ArticleCountResponse>(
       environment.apiUrl + '/api/articles/count',{params: { start: start, end: end }}
+    );
+  }
+
+getNewspaperCount(start: string, end: string): Observable<NewspaperCountResponse[]> {
+    return this.http.get<NewspaperCountResponse[]>(
+      environment.apiUrl + '/api/articles/countByNewspaper',{params: { start: start, end: end }}
     );
   }
 

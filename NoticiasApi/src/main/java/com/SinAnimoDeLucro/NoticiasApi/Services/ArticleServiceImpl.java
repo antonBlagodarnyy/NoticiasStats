@@ -13,6 +13,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -80,15 +81,13 @@ public class ArticleServiceImpl implements IArticleService {
 
     public ArticleCountDTO countArticles(LocalDate startDate, LocalDate endDate) {
         return new ArticleCountDTO(
-                articleRepository.countByPublishedAtBetween(startDate, endDate),
-                articleRepository.findMostFrequentNewspaperBetweenDates(startDate, endDate, PageRequest.of(0, 1))
-                        .getFirst()
+                articleRepository.countByPublishedAtBetween(startDate, endDate)
 
         );
     }
 
     public List<ArticleCountryDTO> countCountryOccurrences(LocalDate startDate, LocalDate endDate) {
-       return articleCountryRepository
+        return articleCountryRepository
                 .findByArticle_PublishedAtBetween(startDate, endDate)
                 .stream()
                 .collect(Collectors.groupingBy(
@@ -103,5 +102,12 @@ public class ArticleServiceImpl implements IArticleService {
                 )
                 .toList();
 
+    }
+
+    public List<ArticleCountByNewspaperDTO> countArticlesByNewspaper(LocalDate start, LocalDate end) {
+        return articleRepository.countArticlesByNewspaper(start, end)
+                .stream().map(o -> new ArticleCountByNewspaperDTO(
+                        o[0].toString(), ((Number) o[1]).intValue()))
+                .toList();
     }
 }
