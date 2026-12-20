@@ -17,9 +17,12 @@ import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.SinAnimoDeLucro.NoticiasScraper.Model.Source.*;
 
@@ -135,13 +138,27 @@ public class GeneralScrapper implements Scraper {
 
                         if (!exists) {
                             Map<Country, Integer> mentions = new HashMap<>();
+
+                            String normalizedHeadline = normalize(headline);
+
                             for (Country c : countries) {
-                                long count = Arrays.stream(headline.split("\\s+"))
-                                        .filter(word -> word.equalsIgnoreCase(c.getName()))
-                                        .count();
+
+                                String normalizedCountry = normalize(c.getName());
+
+                                Pattern pattern = Pattern.compile(
+                                        "(?<!\\p{L})" + Pattern.quote(normalizedCountry) + "(?!\\p{L})"
+                                );
+
+                                Matcher matcher = pattern.matcher(normalizedHeadline);
+
+                                int count = 0;
+
+                                while (matcher.find()) {
+                                    count++;
+                                }
 
                                 if (count > 0) {
-                                    mentions.put(c, (int) count);
+                                    mentions.put(c, count);
                                 }
 
                             }
@@ -168,4 +185,11 @@ public class GeneralScrapper implements Scraper {
     private LocalDate parseDate(String date) {
         return OffsetDateTime.parse(date).toLocalDate();
     }
+
+
+private String normalize(String text) {
+    return Normalizer.normalize(text, Normalizer.Form.NFD)
+            .replaceAll("\\p{M}", "")
+            .toLowerCase(Locale.ROOT);
+}
 }
