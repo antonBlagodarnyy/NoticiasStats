@@ -149,6 +149,9 @@ public class GeneralScrapper implements Scraper {
                                         "(?<!\\p{L})" + Pattern.quote(normalizedCountry) + "(?!\\p{L})"
                                 );
 
+                                log.info("[headline]->{}",normalizedHeadline);
+                                log.info("[country]->{}",normalizedCountry);
+                                
                                 Matcher matcher = pattern.matcher(normalizedHeadline);
 
                                 int count = 0;

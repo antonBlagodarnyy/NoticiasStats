@@ -36,7 +36,6 @@ public class ArticleWriter implements ItemWriter<List<ArticleProcessingResult>> 
             List<ArticleCountry> mentions = res.stream()
                     .flatMap(r -> r.getCountryMentions().entrySet().stream()
                             .map(entry -> {
-                                log.info(entry.getKey().getName());
                                         ArticleCountry articleCountry = new ArticleCountry();
                                         articleCountry.setArticle(r.getArticle());
                                         articleCountry.setCountry(entry.getKey());
