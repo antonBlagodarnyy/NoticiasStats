@@ -45,7 +45,7 @@ import { MatButtonModule } from '@angular/material/button';
     <mat-form-field appearance="outline">
       <mat-label>Escoja un rango de fechas</mat-label>
       <mat-date-range-input [min]="minDate" [max]="maxDate" [formGroup]="dateRange" [rangePicker]="picker">
-        <input matStartDate  [max]="maxDate" />
+        <input matStartDate formControlName="start" [max]="maxDate" />
         <input matEndDate formControlName="end" placeholder="End date" />
       </mat-date-range-input>
       <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
